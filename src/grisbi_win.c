@@ -41,6 +41,7 @@
 #include "bet_hist.h"
 #include "bet_tab.h"
 #include "categories_onglet.h"
+#include "charts_onglet.h"
 #include "etats_onglet.h"
 #include "dialog.h"
 #include "gsb_data_form.h"
@@ -489,6 +490,11 @@ static gboolean grisbi_win_fill_general_notebook (GrisbiWin *win)
 	gtk_notebook_append_page (GTK_NOTEBOOK (priv->notebook_general),
 							  etats_onglet_create_reports_tab (),
 							  gtk_label_new (_("Reports")));
+
+	/* append the charts page */
+	gtk_notebook_append_page (GTK_NOTEBOOK (priv->notebook_general),
+							  charts_onglet_create_charts_tab (),
+							  gtk_label_new (_("Charts")));
 
 	/* Set the signal for the navigation treeview selection when the notebook_general is filled */
 	gsb_gui_navigation_tree_view_selection_changed ();

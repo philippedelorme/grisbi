@@ -55,6 +55,7 @@ libgrisbi_la_SOURCES = \
 	bet_hist.c \
 	bet_tab.c	\
 	categories_onglet.c	\
+	charts_onglet.c \
 	classement_echeances.c	\
 	csv_parse.c		\
 	csv_template_rule.c	\

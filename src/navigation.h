@@ -16,6 +16,7 @@ enum _GsbGeneralNotebookPages
     GSB_CATEGORIES_PAGE,
     GSB_BUDGETARY_LINES_PAGE,
     GSB_REPORTS_PAGE,
+    GSB_CHARTS_PAGE,
     /** FIXME (later) : define an api so that plugin register here itself.  */
     GSB_AQBANKING_PAGE
 };

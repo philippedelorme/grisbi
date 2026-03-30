@@ -75,6 +75,11 @@
 #include "erreur.h"
 /*END_INCLUDE*/
 
+/* add charts header only when goffice available */
+#ifdef HAVE_GOFFICE
+#include "charts_onglet.h"
+#endif
+
 /*START_GLOBAL*/
 /*END_GLOBAL*/
 
@@ -100,10 +105,18 @@ static gint buffer_last_account = -1;
 static GQueue *pages_list = NULL;
 
 /* nombre de pages du panneau de gauche */
+#ifdef HAVE_GOFFICE
+static gint navigation_nbre_pages = 8;
+#else
 static gint navigation_nbre_pages = 7;
+#endif
 
 /* ordre par défaut des pages du panneau de gauche */
+#ifdef HAVE_GOFFICE
+const gchar *default_navigation_order_list = "0-2-3-4-5-6-7-8";
+#else
 const gchar *default_navigation_order_list = "0-2-3-4-5-6-7";
+#endif
 
 /* gestion des expandeurs */
 static gboolean account_expander = TRUE;
@@ -644,6 +657,13 @@ static void gsb_gui_navigation_set_navigation_pages (GtkTreeModel *model,
 			tmp_str = g_build_filename(gsb_dirs_get_pixmaps_dir (), "gsb-reports-32.png", NULL);
 			title = g_strdup (_("Reports"));
 		break;
+		case GSB_CHARTS_PAGE :
+#ifdef HAVE_GOFFICE
+			/* Reuse reports icon for now */
+			tmp_str = g_build_filename(gsb_dirs_get_pixmaps_dir (), "gsb-reports-32.png", NULL);
+			title = g_strdup (_("Charts"));
+#endif
+		break;
 	}
 
 	str_color = gsb_rgba_get_couleur_with_indice_to_str ("color_text", 0);
@@ -675,6 +695,7 @@ static void gsb_gui_navigation_set_navigation_pages (GtkTreeModel *model,
 		case GSB_REPORTS_PAGE :
 			gsb_gui_navigation_create_report_list (GTK_TREE_MODEL(model));
 		break;
+		/* Charts has no children */
 	}
 }
 
@@ -2038,6 +2059,20 @@ gboolean gsb_gui_navigation_select_line (GtkTreeSelection *selection,
 				etats_onglet_unsensitive_reports_widgets ();
 			}
 			grisbi_win_form_expander_hide_frame ();
+			break;
+
+		case GSB_CHARTS_PAGE:
+#ifdef HAVE_GOFFICE
+			notice_debug ("Charts page selected");
+			title = g_strdup(_("Charts"));
+			/* hide menu SearchAcc */
+			gsb_menu_gui_sensitive_win_menu_item ("search-acc", FALSE);
+			/* Ensure the form is hidden for charts */
+			grisbi_win_set_form_expander_visible (FALSE, FALSE);
+			grisbi_win_form_expander_hide_frame ();
+			/* Trigger a charts refresh if the tab exists */
+			charts_onglet_refresh_from_notebook ();
+#endif
 			break;
 
 		default:
